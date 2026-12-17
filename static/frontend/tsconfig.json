@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "@launchtruth/*": ["../../src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "../../src/domain/**/*.ts", "../../src/services/auditRunner.ts", "../../src/types/**/*.ts"]
+}
