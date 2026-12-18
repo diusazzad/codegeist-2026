@@ -1,0 +1,339 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-subtle: #ebecf0;
+  --ink: #172b4d;
+  --muted: #505f79;
+  --border: #dfe1e6;
+  --accent: #0052cc;
+  --accent-hover: #0747a6;
+  --blocked: #bf2600;
+  --blocked-bg: #ffebe6;
+  --hold: #974f0c;
+  --hold-bg: #fffae6;
+  --go: #006644;
+  --go-bg: #e3fcef;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.top-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-group {
+  min-inline-size: 0;
+}
+
+.brand-group h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.brand-sub {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.top-actions {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.surface-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding-inline: 0.5rem;
+}
+
+.nav-tab {
+  position: relative;
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.nav-tab[aria-current="page"],
+.nav-tab[aria-selected="true"] {
+  color: var(--accent);
+}
+
+.nav-tab[aria-current="page"]::after,
+.nav-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.9rem;
+  min-inline-size: 24px;
+  min-block-size: 36px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+}
+
+.verdict-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  align-items: center;
+  border-inline-start: 6px solid var(--muted);
+}
+
+.verdict-banner[data-verdict="BLOCKED"] {
+  border-inline-start-color: var(--blocked);
+  background: linear-gradient(90deg, var(--blocked-bg) 0%, var(--surface) 35%);
+}
+
+.verdict-banner[data-verdict="HOLD"] {
+  border-inline-start-color: var(--hold);
+  background: linear-gradient(90deg, var(--hold-bg) 0%, var(--surface) 35%);
+}
+
+.verdict-banner[data-verdict="GO"] {
+  border-inline-start-color: var(--go);
+  background: linear-gradient(90deg, var(--go-bg) 0%, var(--surface) 35%);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pill[data-tone="BLOCKED"],
+.pill[data-tone="blocker"] {
+  background: var(--blocked-bg);
+  color: var(--blocked);
+}
+
+.pill[data-tone="HOLD"],
+.pill[data-tone="warning"] {
+  background: var(--hold-bg);
+  color: var(--hold);
+}
+
+.pill[data-tone="GO"],
+.pill[data-tone="info"] {
+  background: var(--go-bg);
+  color: var(--go);
+}
+
+.metric-value {
+  margin: 0.25rem 0 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.metric-label {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+caption {
+  text-align: start;
+  font-weight: 700;
+  margin-block-end: 0.65rem;
+}
+
+th,
+td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.65rem 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--surface-subtle);
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-block-end: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem;
+  }
+
+  tbody th {
+    background: var(--surface-subtle);
+    border-radius: 6px;
+  }
+
+  td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted);
+  }
+}
+
+.copy-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.copy-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--go);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.copy-status[data-visible="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-status {
+    transition: none;
+  }
+}
+
+.editor-area {
+  inline-size: 100%;
+  min-block-size: 210px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.issue-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.issue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.byline-frame {
+  max-inline-size: 460px;
+  border: 2px dashed var(--accent);
+}

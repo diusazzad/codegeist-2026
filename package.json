@@ -6,13 +6,21 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "typecheck:ui": "tsc --project static/frontend/tsconfig.json --noEmit",
     "test": "vitest run",
-    "demo:verify": "tsx src/cli/verifyDemo.ts"
+    "demo:verify": "tsx src/cli/verifyDemo.ts",
+    "dev:ui": "npm --prefix static/frontend run dev",
+    "build:ui": "npm --prefix static/frontend run build",
+    "lint:forge": "forge lint"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/resolver": "^2.0.2"
   }
 }
