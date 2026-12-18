@@ -30,7 +30,7 @@ function main(): void {
   for (const finding of report.findings) {
     console.log(`[${finding.severity.toUpperCase()}] ${finding.reason} (Line ${finding.lineNumber}, ${finding.issueKey ?? 'NO-KEY'})`);
     console.log(`  Summary : ${finding.summary}`);
-    console.log(`  Expected: ${finding.expectedValue} | Claimed: ${finding.actualValue}`);
+    console.log(`  GTM Claim: ${finding.expectedValue} | Jira Reality: ${finding.actualValue}`);
     console.log(`  Redline : ${finding.redline}\n`);
   }
 }

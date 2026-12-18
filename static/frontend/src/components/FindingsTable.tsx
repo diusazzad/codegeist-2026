@@ -42,9 +42,9 @@ export function FindingsTable({ findings }: FindingsTableProps) {
                   <div><small>{finding.reason}</small></div>
                 </td>
                 <td data-label="Drift Trap">{finding.summary}</td>
-                <td data-label="Claimed vs. Reality">
-                  <div><strong>Claimed:</strong> {finding.actualValue}</div>
-                  <div><strong>Expected:</strong> {finding.expectedValue}</div>
+                <td data-label="GTM Claim vs. Jira Reality">
+                  <div><strong>GTM Claim:</strong> {finding.expectedValue}</div>
+                  <div><strong>Jira Reality:</strong> {finding.actualValue}</div>
                 </td>
                 <td data-label="Recommended Redline">
                   <div style={{ marginBlockEnd: '0.4rem' }}>{finding.redline}</div>
