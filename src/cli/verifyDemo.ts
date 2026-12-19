@@ -2,8 +2,8 @@ import {
   CLOUDVAULT_JIRA_ISSUES,
   CLOUDVAULT_LAUNCH_PAGE,
   CLOUDVAULT_RELEASE,
-} from '../domain/demoCaseStudy.js';
-import { runLaunchAudit } from '../services/auditRunner.js';
+} from '../domain/demoCaseStudy';
+import { runLaunchAudit } from '../services/auditRunner';
 
 function getCustomClaimArg(argv: string[]): string | undefined {
   const flagIndex = argv.indexOf('--claim');

@@ -1,7 +1,7 @@
 import api, { route } from '@forge/api';
-import type { JiraIssueSnapshot } from '../types/claim.js';
-import { mapRawJiraIssue, type RawJiraIssue } from './jiraFieldParser.js';
-import { fetchIssueDevArtifacts } from './teamworkGraphAdapter.js';
+import type { JiraIssueSnapshot } from '../types/claim';
+import { mapRawJiraIssue, type RawJiraIssue } from './jiraFieldParser';
+import { fetchIssueDevArtifacts } from './teamworkGraphAdapter';
 
 const VALID_KEY_RE = /^[A-Z]{2,10}-\d+$/;
 

@@ -1,4 +1,4 @@
-import type { DriftFinding, DriftSeverity, LaunchVerdict } from '../types/audit.js';
+import type { DriftFinding, DriftSeverity, LaunchVerdict } from '../types/audit';
 
 const SEVERITY_PENALTY: Record<DriftSeverity, number> = {
   blocker: 22,

@@ -22,6 +22,7 @@ export function RovoMcpConsole({ report }: RovoMcpConsoleProps) {
       issueKey: f.issueKey ?? 'UNLINKED',
       reason: f.reason,
       redline: f.redline,
+      suggestedRedline: f.suggestedRedline,
     })),
   };
 

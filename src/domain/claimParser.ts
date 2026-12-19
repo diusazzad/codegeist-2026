@@ -1,4 +1,4 @@
-import type { GtmClaim, PricingTier } from '../types/claim.js';
+import type { GtmClaim, PricingTier } from '../types/claim';
 
 const JIRA_KEY_RE = /\b([A-Z]{2,10}-\d+)\b/g;
 const ACRONYM_PREFIXES = new Set([

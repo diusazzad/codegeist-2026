@@ -1,14 +1,14 @@
 import { makeResolver, type Request } from '@forge/resolver';
-import { fetchConfluencePage } from '../adapters/confluenceAdapter.js';
-import { fetchJiraIssuesByKeys } from '../adapters/jiraAdapter.js';
-import { parseGtmClaims } from '../domain/claimParser.js';
+import { fetchConfluencePage } from '../adapters/confluenceAdapter';
+import { fetchJiraIssuesByKeys } from '../adapters/jiraAdapter';
+import { parseGtmClaims } from '../domain/claimParser';
 import {
   CLOUDVAULT_JIRA_ISSUES,
   CLOUDVAULT_LAUNCH_PAGE,
   CLOUDVAULT_RELEASE,
-} from '../domain/demoCaseStudy.js';
-import { runLaunchAudit } from '../services/auditRunner.js';
-import type { JiraIssueSnapshot } from '../types/claim.js';
+} from '../domain/demoCaseStudy';
+import { runLaunchAudit } from '../services/auditRunner';
+import type { JiraIssueSnapshot } from '../types/claim';
 
 interface AuditRequestPayload {
   pageTitle?: string;

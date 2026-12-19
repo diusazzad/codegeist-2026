@@ -1,6 +1,6 @@
-import type { DriftFinding } from '../types/audit.js';
-import type { GtmClaim, JiraIssueSnapshot, PricingTier } from '../types/claim.js';
-import { createDriftFinding } from './diffFormatter.js';
+import type { DriftFinding } from '../types/audit';
+import type { GtmClaim, JiraIssueSnapshot, PricingTier } from '../types/claim';
+import { createDriftFinding } from './diffFormatter';
 
 const TIER_RANK: Record<PricingTier, number> = { starter: 1, pro: 2, enterprise: 3 };
 const CANCELLED_STATUSES = new Set(['deferred', "won't do", 'cancelled', 'backlog', 'dropped']);
@@ -52,7 +52,7 @@ function checkSlaPromise(claim: GtmClaim, issue: JiraIssueSnapshot, targetReleas
   return createDriftFinding({
     claim, issue, targetRelease, severity: 'blocker', reason: 'SLA_OVERPROMISE',
     summary: `${issue.key} SLA over-promised (${claim.claimedSlaPct}% vs ${issue.slaPct}%)`,
-    expectedValue: `${issue.slaPct}% SLA`, actualValue: `${claim.claimedSlaPct}% in GTM copy`,
+    expectedValue: `${claim.claimedSlaPct}% SLA`, actualValue: `${issue.slaPct}% SLA in Jira`,
   });
 }
 
@@ -69,7 +69,7 @@ function checkLatencyPromise(claim: GtmClaim, issue: JiraIssueSnapshot, targetRe
   return createDriftFinding({
     claim, issue, targetRelease, severity: 'warning', reason: 'LATENCY_OVERPROMISE',
     summary: `${issue.key} latency promise (${claim.claimedLatencyMs}ms) beats built target (${issue.latencyMs}ms)`,
-    expectedValue: `${issue.latencyMs}ms p95`, actualValue: `${claim.claimedLatencyMs}ms in GTM copy`,
+    expectedValue: `${claim.claimedLatencyMs}ms p95`, actualValue: `${issue.latencyMs}ms p95 in Jira`,
   });
 }
 
@@ -101,7 +101,7 @@ export function checkTierAndPrState(
       findings.push(createDriftFinding({
         claim, issue, targetRelease, severity: 'blocker', reason: 'TIER_LEAK',
         summary: `${issue.key} promised in "${claim.claimedTier}" plan, restricted in Jira to "${issue.allowedTier}"`,
-        expectedValue: `${issue.allowedTier} tier only`, actualValue: `${claim.claimedTier} tier promised`,
+        expectedValue: `${claim.claimedTier} tier promised`, actualValue: `${issue.allowedTier} tier only`,
       }));
     }
   }
