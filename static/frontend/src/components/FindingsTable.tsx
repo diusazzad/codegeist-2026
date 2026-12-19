@@ -48,8 +48,12 @@ export function FindingsTable({ findings }: FindingsTableProps) {
                 </td>
                 <td data-label="Recommended Redline">
                   <div style={{ marginBlockEnd: '0.4rem' }}>{finding.redline}</div>
+                  <div style={{ fontSize: '0.82rem', marginBlockEnd: '0.4rem', padding: '0.35rem 0.5rem', background: 'var(--bg)', borderRadius: '6px' }}>
+                    <div style={{ color: '#ae2e24', textDecoration: 'line-through' }}>- {finding.suggestedRedline.before}</div>
+                    <div style={{ color: '#216e4e', fontWeight: 600 }}>+ {finding.suggestedRedline.after}</div>
+                  </div>
                   <CopyButton
-                    text={finding.redline}
+                    text={finding.suggestedRedline.after}
                     ariaLabel={`Copy redline fix for ${finding.issueKey ?? `line ${finding.lineNumber}`}`}
                   />
                 </td>

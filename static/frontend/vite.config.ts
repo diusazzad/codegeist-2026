@@ -6,9 +6,16 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   resolve: {
-    alias: {
-      '@launchtruth': path.resolve(__dirname, '../../src'),
-    },
+    alias: [
+      {
+        find: /^@launchtruth\/(.*)\.js$/,
+        replacement: `${path.resolve(__dirname, '../../src')}/$1.ts`,
+      },
+      {
+        find: '@launchtruth',
+        replacement: path.resolve(__dirname, '../../src'),
+      },
+    ],
   },
   build: {
     outDir: 'build',

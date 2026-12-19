@@ -1,9 +1,9 @@
-import { parseGtmClaims } from '../domain/claimParser.js';
-import { createDriftFinding } from '../domain/diffFormatter.js';
-import { calculateTruthScore, determineLaunchVerdict } from '../domain/scoreCalculator.js';
-import { compareClaimsToReality } from '../domain/truthComparator.js';
-import type { DriftFinding, LaunchAuditReport } from '../types/audit.js';
-import type { LaunchAuditInput } from '../types/claim.js';
+import { parseGtmClaims } from '../domain/claimParser';
+import { createDriftFinding } from '../domain/diffFormatter';
+import { calculateTruthScore, determineLaunchVerdict } from '../domain/scoreCalculator';
+import { compareClaimsToReality } from '../domain/truthComparator';
+import type { DriftFinding, LaunchAuditReport } from '../types/audit';
+import type { LaunchAuditInput } from '../types/claim';
 
 function createEmptyPageFinding(pageTitle: string, targetRelease: string): DriftFinding {
   return createDriftFinding({

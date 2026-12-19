@@ -13,6 +13,11 @@ export type DriftReason =
 
 export type LaunchVerdict = 'GO' | 'HOLD' | 'BLOCKED';
 
+export interface SuggestedRedline {
+  before: string;
+  after: string;
+}
+
 export interface DriftFinding {
   claimId: string;
   lineNumber: number;
@@ -24,6 +29,7 @@ export interface DriftFinding {
   expectedValue: string;
   actualValue: string;
   redline: string;
+  suggestedRedline: SuggestedRedline;
 }
 
 export interface LaunchAuditReport {

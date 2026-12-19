@@ -1,4 +1,4 @@
-import type { JiraIssueSnapshot } from '../types/claim.js';
+import type { JiraIssueSnapshot } from '../types/claim';
 
 export const CLOUDVAULT_RELEASE = 'v3.0';
 

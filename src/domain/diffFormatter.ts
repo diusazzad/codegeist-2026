@@ -1,5 +1,5 @@
-import type { DriftFinding, DriftReason, DriftSeverity } from '../types/audit.js';
-import type { GtmClaim, JiraIssueSnapshot } from '../types/claim.js';
+import type { DriftFinding, DriftReason, DriftSeverity, SuggestedRedline } from '../types/audit';
+import type { GtmClaim, JiraIssueSnapshot } from '../types/claim';
 
 export interface RedlineInput {
   reason: DriftReason;
@@ -44,6 +44,36 @@ export function buildRedlineCopy({ reason, claim, issue, targetRelease }: Redlin
   }
 }
 
+/** Build before/after copy diff grounded in Jira reality for one-click replacement. */
+export function buildSuggestedRedline(input: RedlineInput): SuggestedRedline {
+  const { reason, claim, issue, targetRelease } = input;
+  const before = claim.rawText || '(no claim text)';
+  const fallback = buildRedlineCopy(input);
+
+  switch (reason) {
+    case 'PHANTOM_FEATURE':
+      return { before, after: `[REMOVED for ${targetRelease} — deferred to ${issue?.deferredTo ?? issue?.fixVersion ?? 'unscheduled'}]` };
+    case 'IN_PROGRESS_FEATURE':
+      return { before, after: `${before} (Coming Soon — target ${issue?.fixVersion ?? targetRelease})` };
+    case 'SLA_OVERPROMISE':
+      return claim.claimedSlaPct !== undefined && issue?.slaPct !== undefined
+        ? { before, after: before.replace(`${claim.claimedSlaPct}%`, `${issue.slaPct}%`) }
+        : { before, after: fallback };
+    case 'LATENCY_OVERPROMISE':
+      return claim.claimedLatencyMs !== undefined && issue?.latencyMs !== undefined
+        ? { before, after: before.replace(`${claim.claimedLatencyMs}ms`, `${issue.latencyMs}ms`) }
+        : { before, after: fallback };
+    case 'TIER_LEAK':
+      return claim.claimedTier && issue?.allowedTier
+        ? { before, after: before.replace(new RegExp(claim.claimedTier, 'i'), issue.allowedTier) }
+        : { before, after: fallback };
+    case 'UNMERGED_PR':
+      return { before, after: `${before} (Pending PR merge: ${issue?.devArtifacts.openPrCount ?? 'open'} open)` };
+    default:
+      return { before, after: fallback };
+  }
+}
+
 export function createDriftFinding(draft: FindingDraft): DriftFinding {
   return {
     claimId: draft.claim.id,
@@ -56,5 +86,6 @@ export function createDriftFinding(draft: FindingDraft): DriftFinding {
     expectedValue: draft.expectedValue,
     actualValue: draft.actualValue,
     redline: buildRedlineCopy(draft),
+    suggestedRedline: buildSuggestedRedline(draft),
   };
 }

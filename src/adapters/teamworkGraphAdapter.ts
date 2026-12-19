@@ -1,5 +1,5 @@
 import api from '@forge/api';
-import type { DevArtifactStatus } from '../types/claim.js';
+import type { DevArtifactStatus } from '../types/claim';
 
 const DEV_ARTIFACTS_QUERY = `
   query LaunchTruthDevArtifacts($issueAri: ID!) {

@@ -14,6 +14,7 @@ function mockFinding(severity: DriftFinding['severity'], reason: DriftFinding['r
     expectedValue: 'a',
     actualValue: 'b',
     redline: 'fix',
+    suggestedRedline: { before: 'a', after: 'b' },
   };
 }
 

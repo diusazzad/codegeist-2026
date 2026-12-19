@@ -1,4 +1,4 @@
-import type { DevArtifactStatus, JiraIssueSnapshot, PricingTier } from '../types/claim.js';
+import type { DevArtifactStatus, JiraIssueSnapshot, PricingTier } from '../types/claim';
 
 export interface RawJiraIssue {
   key: string;

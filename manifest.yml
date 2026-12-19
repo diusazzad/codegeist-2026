@@ -1,10 +1,10 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/b01486f6-8def-4884-bd4f-ecd311dde19f
   runtime:
     name: nodejs24.x
   rovo:
     tag: ltruth
-    description: "Deterministic GTM and release claim parity guard bridging Confluence launch docs with Jira and Teamwork Graph."
+    description: Deterministic GTM and release claim parity guard for Confluence and Jira.
     keywords:
       - launch
       - gtm
@@ -39,7 +39,8 @@ modules:
   rovo:agent:
     - key: launchtruth-guardian-agent
       name: LaunchTruth Guardian
-      description: Audits Confluence launch drafts and pricing tables against live Jira releases and unmerged PRs.
+      description: Audits Confluence launch drafts and pricing tables against live
+        Jira releases and unmerged PRs.
       prompt: |
         You are LaunchTruth Guardian, a strict Go-To-Market truth verifier.
         Always call audit-gtm-claims-action or get-case-study-action before claiming a feature, SLA, or tier is ready to publish.
@@ -54,10 +55,8 @@ modules:
   rovo:skill:
     - key: launchtruth-gtm-audit-skill
       name: LaunchTruth GTM Claim Audit
-      source.dir: skills/launchtruth-audit
-      dependencies:
-        actions:
-          - audit-gtm-claims-action
+      source:
+        dir: skills/launchtruth-audit
 
   rovo:mcp:
     - key: launchtruth-mcp-server
@@ -70,7 +69,8 @@ modules:
     - key: audit-gtm-claims-action
       function: rovo-action-fn
       name: audit-gtm-claims
-      description: Deterministically audit Confluence GTM launch copy against Jira issue snapshots and Teamwork Graph PRs.
+      description: Deterministically audit Confluence GTM launch copy against Jira
+        issue snapshots and Teamwork Graph PRs.
       actionVerb: GET
       inputs:
         pageTitle:
@@ -91,7 +91,8 @@ modules:
     - key: get-case-study-action
       function: rovo-action-fn
       name: get-case-study
-      description: Load the CloudVault v3.0 reference case study dataset and current drift summary.
+      description: Load the CloudVault v3.0 reference case study dataset and current
+        drift summary.
       actionVerb: GET
 
   function:

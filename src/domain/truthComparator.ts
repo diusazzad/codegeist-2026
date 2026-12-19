@@ -1,11 +1,11 @@
-import type { DriftFinding } from '../types/audit.js';
-import type { GtmClaim, JiraIssueSnapshot } from '../types/claim.js';
+import type { DriftFinding } from '../types/audit';
+import type { GtmClaim, JiraIssueSnapshot } from '../types/claim';
 import {
   checkNumericPromises,
   checkTierAndPrState,
   checkVersionAndStatus,
-} from './claimRuleChecks.js';
-import { createDriftFinding } from './diffFormatter.js';
+} from './claimRuleChecks';
+import { createDriftFinding } from './diffFormatter';
 
 function evaluateSingleClaim(
   claim: GtmClaim,
